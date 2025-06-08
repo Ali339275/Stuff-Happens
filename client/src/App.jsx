@@ -1,35 +1,63 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import Header from './components/Header';
+import Home from './components/Home';
+import Login from "./components/Login"
+import Demo from "./components/Demo"
+import Game from "./components/Game"
+import Dashboard from './components/Dashboard';
+import Summary from './components/Summary';
+import { Routes, Route, useNavigate } from 'react-router-dom';
+import {logIn, logout, getCurrentUser} from './API/Api';
+import { useEffect, useState } from 'react';
+import 'bootstrap/dist/css/bootstrap.min.css';
+
 
 function App() {
-  const [count, setCount] = useState(0)
+    const navigate = useNavigate();
+  const [user, setUser] = useState(null);
+  const [gameId, setGameId] = useState(null);
+
+
+  const handleLogin = async (credentials) => {
+    const loggedInUser = await logIn(credentials);
+    setUser(loggedInUser);
+  };
+
+  const handleLogout = async () => {
+    await logout();
+    setUser(null);
+    navigate("/login");
+  };
+
+  // useEffect(() => {
+  //   async function checkLogin() {
+  //     try {
+  //       const currentUser = await getCurrentUser();
+  //       if (currentUser) {
+  //         setUser(currentUser);
+  //       }
+
+  //     } catch (err) {
+  //       // Don't console error unless you want to debug
+  //       setUser(null);
+  //     }
+  //   }
+  
+  //   checkLogin();
+  // }, []);
 
   return (
     <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
+      <Header onLogout={handleLogout} user={user} setUser={setUser} />
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/login" element={<Login handleLogin={handleLogin} user={user} />} />
+        <Route path="/login/dashboard" element={<Dashboard user={user} setUser={setUser} setGameId={setGameId} />} />
+        <Route path="/demo" element={<Demo />} />
+        <Route path="/login/dashboard/game" element={<Game user={user} setUser={setUser} gameId={gameId} />} />
+        <Route path="/login/dashboard/game/:gameId/summary" element={<Summary user={user} gameId={gameId} />} />
+      </Routes>
     </>
-  )
+  );
 }
 
-export default App
+export default App;

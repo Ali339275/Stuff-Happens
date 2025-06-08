@@ -1,0 +1,89 @@
+GET http://localhost:3001/api/card
+
+### 
+
+POST http://localhost:3001/api/user
+content-type: application/json
+
+{
+    "username": "root",
+    "saltedPassword": "userRoot"
+}
+
+###
+
+POST http://localhost:3001/api/user/:1/game
+content-type: application/json
+
+
+{
+  "status": "in_progress",
+  "start_time": "2025-06-01T12:00:00Z",
+  "end_time": null,
+  "failures": 0
+}
+
+###
+
+DELETE http://localhost:3001/api/user/:1/game
+
+###
+
+POST http://localhost:3001/api/user/:2/game
+content-type: application/json
+
+
+{
+  "status": "in_progress",
+  "start_time": "2025-06-01T12:00:00Z",
+  "end_time": null,
+  "failures": 0
+}
+
+###
+
+GET http://localhost:3001/api/user/1748990848369/game/1748797623228/cards/random-card
+
+###
+
+POST http://localhost:3001/api/user/1748990848369/game/1748797623228/cards
+content-type: application/json
+
+
+{
+  "id": 61,
+  "name": "Water bottle empty midrace",
+  "image_url": "/images/sport_61.png",
+  "bad_luck_index": 86.5,
+    "round": 1
+}
+
+###
+
+GET http://localhost:3001/api/user/1748990848369/game/1749071280906/cards/sorted
+
+###
+
+GET http://localhost:3001/api/user/1748990848369/history
+
+###
+
+PUT http://localhost:3001/api/user/1748990848369/game/1749066296855
+content-type: application/json
+
+{
+  "status": "won",
+  "end_time": "2025-06-01T12:30:00Z"
+}
+
+###
+
+GET http://localhost:3001/api/user/1748990848369/game
+
+###
+GET http://localhost:3001/api/user/1748990848369/game/1749071280906/available-cards
+
+
+###
+
+GET http://localhost:3001/api/user/1748990848369/game/1749066296855/result
