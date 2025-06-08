@@ -50,6 +50,16 @@ function Dashboard(props) {
   }
 
   return (
+    <div
+      style={{
+        backgroundImage: `url('/login_image.png')`,
+        backgroundSize: 'cover',
+        backgroundRepeat: 'no-repeat',
+        backgroundPosition: 'center',
+        minHeight: '100vh',
+        width: '100%',
+      }}
+    >
     <div className="p-6 max-w-4xl mx-auto">
       <h1 className="text-4xl font-bold mb-6 text-center text-gray-800">
         Welcome, {user.username}!
@@ -113,7 +123,7 @@ function Dashboard(props) {
 
     
     </div>
-    
+  </div>
   );
 }
 

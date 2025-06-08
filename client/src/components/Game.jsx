@@ -173,6 +173,17 @@ function Game({ user, gameId }) {
   if (error) return <div className="text-red-500">{error}</div>;
 
   return (
+
+    <div
+      style={{
+        backgroundImage: `url('/login_image.png')`,
+        backgroundSize: 'cover',
+        backgroundRepeat: 'no-repeat',
+        backgroundPosition: 'center',
+        minHeight: '140vh',
+        width: '100%',
+      }}
+    >
     <div className="p-6 text-center max-w-4xl mx-auto">
       <table className="mx-auto mb-8">
           <thead>
@@ -195,7 +206,8 @@ function Game({ user, gameId }) {
                       style={{ height: '600px', objectFit: 'contain' }} // Inline styles for height and object-fit
                       className="mx-auto mb-1"
                     />
-                    <div className="text-[10px] text-gray-500">Bad Luck Index: {card.bad_luck_index}</div>
+                    <div style={{ fontSize: '28px', fontWeight: 'bold', color: 'beige' }}>
+                      Bad Luck Index: {card.bad_luck_index}</div>
                   </div>
                 </td>
               ))}
@@ -205,19 +217,18 @@ function Game({ user, gameId }) {
 
       {currentCard && (
         <div className="mb-6 text-center">
-          <div className="text-lg font-bold text-red-600 mb-2">
+          <div style={{ fontSize: '28px', fontWeight: 'bold', color: 'beige' }}>
             Time Left: {timeLeft}s
           </div>
 
-          <h2 className="text-xl font-semibold mb-2">🆕 New Situation</h2>
+          <div style={{ fontSize: '28px', fontWeight: 'bold', color: 'beige' }}>🆕 New Situation</div>
           <img 
             src={currentCard.image_url} 
             alt={currentCard.name} 
             style={{ height: '600px', objectFit: 'contain' }} // Inline styles for height and object-fit
             className="mx-auto mb-2"
           />
-          <div className="mb-2">{currentCard.name}</div>
-
+          <div></div>
           <input
             type="number"
             min="0"
@@ -245,7 +256,6 @@ function Game({ user, gameId }) {
           </div>
         </div>
       )}
-
       <div className="mb-6">
         <button 
           onClick={fetchNewCard} 
@@ -258,16 +268,22 @@ function Game({ user, gameId }) {
         </button>
       </div>
 
-      <div className="text-lg font-semibold mb-4">
+      <div style={{ fontSize: '28px', fontWeight: 'bold', color: 'beige' }}>
         ✅ Won: {correct} / 3 | ❌ Missed: {failures} / 3
       </div>
 
-      {result && (
-        <div className="text-lg font-bold text-center mt-2">
+      {(result != 'Correct!') && (
+        <div style={{ fontSize: '48px', fontWeight: 'bold', color: 'crimson' }}>
           {result}
         </div>
       )}
+      {(result == 'Correct!') && (
+        <div style={{ fontSize: '48px', fontWeight: 'bold', color: 'green' }}>
+        {result}
+      </div>
+      )}
     </div>
+  </div>
   );
 }
 
