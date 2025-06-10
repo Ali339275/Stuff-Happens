@@ -1,6 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { getUserHistory, createGame } from '../API/Api';
+import Button from 'react-bootstrap/Button';
+import { Card, Col, Container, Row } from 'react-bootstrap';
 
 function Dashboard(props) {
   const { user, setUser, setGameId } = props;
@@ -60,70 +62,101 @@ function Dashboard(props) {
         width: '100%',
       }}
     >
-    <div className="p-6 max-w-4xl mx-auto">
-      <h1 className="text-4xl font-bold mb-6 text-center text-gray-800">
-        Welcome, {user.username}!
-      </h1>
+      <Container className="py-5">
+        <h1 className="text-center text-4xl font-bold text-dark mb-5">
+          Welcome, {user.username}!
+        </h1>
 
-      {/* Center the Start New Game button */}
-      <div className="flex justify-center items-center h-screen">
-    
-        <button
-          onClick={handleStartGame}
-          className="flex items-center gap-2 bg-emerald-500 hover:bg-emerald-600 text-white text-lg font-medium px-6 py-3 rounded-full shadow-md transition-all duration-200"
-        >
-          🎮 Start New Game
-        </button>
-      </div>
+        <div className="d-flex flex-column align-items-center mb-5">
+          <Button
+            onClick={handleStartGame}
+            variant="success"
+            className="mb-3"
+            style={{
+              padding: '12px 24px',
+              fontSize: '18px',
+              borderRadius: '999px',
+              boxShadow: '0 4px 6px rgba(0, 0, 0, 0.1)',
+            }}
+          >
+            🎮 Start New Game
+          </Button>
+          <Button variant="primary">📜 Your Game History</Button>
+        </div>
 
-      <h2 className="text-2xl font-semibold mb-4 text-center text-gray-700">
-        📜 Your Game History
-      </h2>
+        {error && (
+          <p className="text-danger text-center mb-4">{error}</p>
+        )}
 
-      {error && (
-        <p className="text-red-600 text-center mb-4">{error}</p>
-      )}
+        {history.length === 0 ? (
+          <p className="text-center text-muted">No game history found.</p>
+        ) : (
+          <div className="space-y-5">
+            {history.map((game, index) => (
+              <div
+                key={index}
+                className="bg-white p-4 rounded shadow-sm mb-5"
+              >
+                <h4 className="text-dark mb-2">Game #{game.gameId}</h4>
+                <p className="text-muted">
+                  Status: <strong>{game.status}</strong> — Total Cards: <strong>{game.totalCards}</strong>
+                </p>
 
-      {history.length === 0 ? (
-        <p className="text-center text-gray-600">
-          No game history found.
-        </p>
-      ) : (
-        <ul className="space-y-4">
-          {history.map((game, index) => (
-            <li
-              key={index}
-              className="border border-gray-300 rounded-lg p-4 shadow-sm bg-white"
-            >
-              <p className="text-lg font-bold text-gray-800">
-                Game #{game.gameId}
-              </p>
-              <p className="text-gray-600">
-                Status: <span className="font-medium">{game.status}</span>
-              </p>
-              <p className="text-gray-600">
-                Total Cards: <span className="font-medium">{game.totalCards}</span>
-              </p>
+                <Row className="mt-3">
+                  {game.cards.map((card, i) => {
+                    let border = 'secondary';
+                    let label = '🟤 Starter';
+                    let textClass = 'text-secondary';
 
-              <div className="mt-2">
-                <p className="font-semibold text-gray-700">Cards:</p>
-                <ul className="list-disc list-inside text-gray-600">
-                  {game.cards.map((card, idx) => (
-                    <li key={idx}>
-                      {card.cardName} (Round {card.round ?? 'N/A'}) - {card.cardType}
-                    </li>
-                  ))}
-                </ul>
+                    if (card.cardType === 'won') {
+                      border = 'success';
+                      label = '✅ Won';
+                      textClass = 'text-success';
+                    } else if (card.cardType === 'lost') {
+                      border = 'danger';
+                      label = '❌ Missed';
+                      textClass = 'text-danger';
+                    }
+
+                    return (
+                      <Col key={i} xs={6} sm={4} md={3} lg={2} className="mb-3">
+                        <Card
+                          border={border}
+                          className="text-center h-100"
+                          style={{ fontSize: '12px' }}
+                        >
+                          <Card.Img
+                            variant="top"
+                            src={card.imageUrl}
+                            alt={card.cardName}
+                            style={{
+                              height: '100px',
+                              objectFit: 'contain',
+                              padding: '0.5rem',
+                            }}
+                          />
+                          <Card.Body className="p-2">
+                            <Card.Title className="mb-1" style={{ fontSize: '0.8rem' }}>
+                              {card.cardName}
+                            </Card.Title>
+                            <Card.Text className="text-muted mb-1" style={{ fontSize: '0.7rem' }}>
+                              Bad Luck Index: {card.badLuckIndex}
+                            </Card.Text>
+                            <div className={`fw-bold ${textClass}`} style={{ fontSize: '0.75rem' }}>
+                              {label}
+                            </div>
+                          </Card.Body>
+                        </Card>
+                      </Col>
+                    );
+                  })}
+                </Row>
               </div>
-            </li>
-          ))}
-        </ul>
-        
-      )}
-
-    
+            ))}
+          </div>
+        )}
+      </Container>
     </div>
-  </div>
   );
 }
 

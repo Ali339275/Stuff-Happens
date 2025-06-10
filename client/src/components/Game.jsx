@@ -1,4 +1,5 @@
 import React, { useEffect, useState, useRef } from 'react';
+import Button from 'react-bootstrap/Button';
 import { useNavigate } from 'react-router-dom';
 import { 
   getRandomCardForGame, 
@@ -106,7 +107,7 @@ function Game({ user, gameId }) {
     }
 
     const wasCorrect = position === correctPos;
-    setResult(wasCorrect ? 'Correct!' : `Wrong! Correct position was ${correctPos}`);
+    setResult(wasCorrect ? 'Correct!' : `Wrong! `);
 
     try {
       await insertGameCard(user.id, gameId, currentCard.id, {
@@ -246,26 +247,26 @@ function Game({ user, gameId }) {
             placeholder={`Enter position (0 to ${initialCards.length})`}
           />
           <div>
-          <button
+          <Button
             onClick={handleSubmitGuess}
-            className={`ml-2 px-4 py-2 rounded ${submitting || !canSubmit ? 'bg-gray-400' : 'bg-green-600 hover:bg-green-700'} text-white`}
+            variant="success"
+            className="ml-2 px-4 py-2"
             disabled={submitting || !canSubmit}
           >
             Submit
-          </button>
+          </Button>
           </div>
         </div>
       )}
       <div className="mb-6">
-        <button 
-          onClick={fetchNewCard} 
-          disabled={gameOver}
-          className={`px-6 py-2 rounded text-white ${
-            gameOver ? 'bg-gray-400 cursor-not-allowed' : 'bg-blue-500 hover:bg-blue-600'
-          }`}
-        >
-          🎲 Get New Card
-        </button>
+      <Button
+        onClick={fetchNewCard}
+        disabled={gameOver}
+        variant={gameOver ? 'secondary' : 'primary'}
+        className="px-4 py-2"
+      >
+        🎲 Get New Card
+      </Button>
       </div>
 
       <div style={{ fontSize: '28px', fontWeight: 'bold', color: 'beige' }}>

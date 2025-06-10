@@ -1,6 +1,7 @@
 import React, { useEffect, useState, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { getRandomCardForGame } from '../API/Api';
+import Button from 'react-bootstrap/Button';
 
 function DemoGame() {
   const navigate = useNavigate();
@@ -34,16 +35,13 @@ function DemoGame() {
     });
   }, []);
 
-  // Fetch the demo card immediately on mount
-  useEffect(() => {
-    fetchDemoCard();
-    // eslint-disable-next-line
-  }, []);
+  const handleReturnHome = () => {
+    navigate('/');
+  };
+
 
   const fetchDemoCard = async () => {
-    if (gameOver) {
-        navigate('/login/dashboard');
-    }
+
     const card = await getRandomCardForGame('demo', 'demo');
     setCurrentCard(card);
     setGuess('');
@@ -101,60 +99,162 @@ function DemoGame() {
   if (loading) return <div className="text-center mt-10">Loading demo...</div>;
 
   return (
-    <div className="p-6 text-center mt-16">
-      <h1 className="text-2xl font-bold mb-4">Demo Game</h1>
+    <>
+    {gameOver && (
+        <div
+          style={{
+            backgroundImage: `url('/login_image.png')`,
+            backgroundSize: 'cover',
+            backgroundRepeat: 'no-repeat',
+            backgroundPosition: 'center',
+            minHeight: '140vh',
+            width: '100%',
+            display: 'flex',
+            justifyContent: 'center',
+            alignItems: 'center',
+          }}
+        >
+            <div
+              style={{
+                display: 'flex',
+                flexDirection: 'column',
+                alignItems: 'center',         // Center horizontally
+                justifyContent: 'center',     // Optional: Center vertically
+                minHeight: '100vh',           // Optional: Fill screen vertically
+              }}
+              >
+              <div
+                style={{
+                  fontSize: '48px',
+                  fontWeight: 'bold',
+                  color: 'crimson',
+                  backgroundColor: 'rgba(255, 255, 255, 0.5)',
+                  padding: '20px',
+                  borderRadius: '12px',
+                  textAlign: 'center',
+                }}
+                >
+                Game Over! Please return to Home page
+              </div>
 
-      <div className="flex justify-center gap-4 mb-8">
-        {initialCards.map((card, i) => (
-          <div key={i} className="border p-4 w-48 shadow bg-white">
-            <img src={card.image_url} alt={card.name} className="h-32 object-cover mb-2" />
-            <div>{card.name}</div>
-            <div className="text-sm text-gray-600">Index: {card.bad_luck_index}</div>
-          </div>
-        ))}
-      </div>
+              <Button
+                variant="danger"
+                onClick={handleReturnHome}
+                style={{ marginTop: '20px', padding: '12px 24px', fontSize: '18px' }}
+              >
+                Return Home
+              </Button>
+            </div>
+        </div>
+      )}
 
-      <button onClick={fetchDemoCard} disabled={gameOver} className="mb-4 bg-blue-500 text-white px-4 py-2 rounded">
-        🎲 Play Demo Round
-      </button>
+    <div
+      style={{
+        backgroundImage: `url('/login_image.png')`,
+        backgroundSize: 'cover',
+        backgroundRepeat: 'no-repeat',
+        backgroundPosition: 'center',
+        minHeight: '140vh',
+        width: '100%',
+      }}
+    >
+    <div className="p-6 text-center max-w-4xl mx-auto">
+      <table className="mx-auto mb-8">
+          <thead>
+            <tr>
+              {initialCards.map((card, i) => (
+                <th key={`th-${i}`} className="text-center px-4 text-sm text-gray-500">
+                  Position {i}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              {initialCards.map((card, i) => (
+                <td key={`td-${i}`} className="align-top p-2">
+                  <div className="border p-2 w-18 shadow bg-yellow-100 text-center">
+                    <img
+                      src={card.image_url}
+                      alt={card.name}
+                      style={{ height: '600px', objectFit: 'contain' }} // Inline styles for height and object-fit
+                      className="mx-auto mb-1"
+                    />
+                    <div style={{ fontSize: '28px', fontWeight: 'bold', color: 'beige' }}>
+                      Bad Luck Index: {card.bad_luck_index}</div>
+                  </div>
+                </td>
+              ))}
+            </tr>
+          </tbody>
+        </table>
 
       {currentCard && (
-        <div>
-          <div className="text-lg font-bold text-red-600 mb-2">Time Left: {timeLeft}s</div>
-          <h2 className="text-xl font-semibold">New Situation</h2>
-          <img src={currentCard.image_url} alt={currentCard.name} className="h-32 mx-auto my-2" />
-          <div>{currentCard.name}</div>
+        <div className="mb-6 text-center">
+          <div style={{ fontSize: '28px', fontWeight: 'bold', color: 'beige' }}>
+            Time Left: {timeLeft}s
+          </div>
 
+          <div style={{ fontSize: '28px', fontWeight: 'bold', color: 'beige' }}>🆕 New Situation</div>
+          <img 
+            src={currentCard.image_url} 
+            alt={currentCard.name} 
+            style={{ height: '600px', objectFit: 'contain' }} // Inline styles for height and object-fit
+            className="mx-auto mb-2"
+          />
+          <div></div>
           <input
             type="number"
             min="0"
             max={initialCards.length}
             value={guess}
             onChange={(e) => setGuess(e.target.value)}
-            className="border p-2 mt-2"
-            placeholder="Enter position (0 to 3)"
+            style={{
+              width: '300px',
+              height: '50px',
+              fontSize: '20px',
+              padding: '10px',
+              border: '1px solid #ccc',
+              borderRadius: '8px',
+            }}
+            placeholder={`Enter position (0 to ${initialCards.length})`}
           />
-
-          <button
+          <div>
+          <Button
             onClick={handleGuessSubmit}
+            variant="success"
+            className="ml-2 px-4 py-2"
             disabled={submitting || !canSubmit}
-            className={`ml-2 px-3 py-1 rounded ${submitting || !canSubmit ? 'bg-gray-400' : 'bg-green-600 hover:bg-green-700'} text-white`}
           >
             Submit
-          </button>
+          </Button>
+          </div>
         </div>
       )}
+      <div className="mb-6">
+      <Button
+        onClick={fetchDemoCard}
+        disabled={gameOver}
+        variant={gameOver ? 'secondary' : 'primary'}
+        className="px-4 py-2"
+      >
+        🎲 Get New Card
+      </Button>
+      </div>
 
-      {result && (
-        <div className={`text-3xl font-extrabold mt-6 p-4 rounded shadow-md ${
-          result.includes('✅') ? 'text-green-700 bg-green-100 border border-green-400' :
-          result.includes('❌') ? 'text-red-700 bg-red-100 border border-red-400' :
-          'text-gray-700 bg-gray-100 border border-gray-400'
-        }`}>
+      {(result != 'Correct!') && (
+        <div style={{ fontSize: '48px', fontWeight: 'bold', color: 'crimson' }}>
           {result}
         </div>
       )}
+      {(result == 'Correct!') && (
+        <div style={{ fontSize: '48px', fontWeight: 'bold', color: 'green' }}>
+        {result}
+      </div>
+      )}
     </div>
+  </div>
+  </>
   );
 }
 
