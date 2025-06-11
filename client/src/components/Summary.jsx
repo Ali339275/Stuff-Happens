@@ -1,8 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { getResultForGame, getGameCards } from '../API/Api';
-import { Button } from 'react-bootstrap';
-
+import { Row, Col, Button, Card } from 'react-bootstrap';
 function Summary(props) {
   const navigate = useNavigate();
   const [gameResult, setGameResult] = useState(null);
@@ -44,84 +43,122 @@ function Summary(props) {
   }
 
   return (
-    <div className="min-h-screen flex items-start pt-24">
-      <div className="p-14 text-center max-w-6xl mx-auto">
-      <h1 className="text-3xl font-bold mb-6">Game Summary</h1>
 
-      <div
-          className={`mb-10 py-6 px-8 rounded-xl shadow-lg text-white text-3xl font-bold inline-block ${
-            gameResult === 'won' ? 'bg-green-500 animate-pulse' : 'bg-red-500 animate-bounce'
-          }`}
-        >
-          {gameResult === 'won' ? '🎉 Congratulations! You Won the Game!' : '😢 Sorry! You Lost the Game.'}
-        </div>
+    <div
+      style={{
+        backgroundImage: `url('/login_image.png')`,
+        backgroundSize: 'cover',
+        backgroundRepeat: 'no-repeat',
+        backgroundPosition: 'center',
+        minHeight: '100vh',
+        width: '100%',
+      }}
+    >
 
-      <h2 className="text-2xl font-semibold mb-4">Your Cards</h2>
+    <div className="min-vh-100 d-flex flex-column align-items-center pt-5">
+      <div className="container text-center">
+        <Row className="justify-content-center">
+          <Col md={8}>
 
-      {cards.length === 0 ? (
-        <p className="text-gray-500 mb-6">No cards found in this game.</p>
-      ) : (
-        <table className="table-auto mx-auto border-collapse">
-          <thead>
-            <tr>
-              {cards.map((_, i) => (
-                <th key={`th-${i}`} className="px-4 text-sm text-gray-500">
-                  Card {i + 1}
-                </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-          <tr>
+            <div
+              className="alert py-4 mt-5"
+              role="alert"
+              style={{ backgroundColor: '#004466' }}
+            >
+                <h1 style={{fontSize: '3rem', padding: '0.7rem', color: 'white' }}>
+                Game Summary</h1>
+            </div>
+            <div
+              className={`alert ${gameResult === 'won' ? 'alert-success' : 'alert-danger'
+                } py-4 mt-5`}
+              role="alert"
+            >
+
+              <h2 className="mb-0">
+                {gameResult === 'won'
+                  ? '🎉 Congratulations! You Won the Game!'
+                  : '😢 Sorry! You Lost the Game.'}
+              </h2>
+            </div>
+          </Col>
+        </Row>
+
+        <h2 className="h4 mb-5 mt-3 font-1" style = {{fontSize: '3rem'}}>Your Cards</h2>
+
+        {cards.length === 0 ? (
+          <p className="text-muted">No cards found in this game.</p>
+        ) : (
+          <Row className="g-4">
             {cards.map((card, i) => {
-            let style = {
-              bg: 'bg-gray-100',
-              border: 'border-gray-400',
-              text: 'text-gray-600',
-              label: '🟤 Starter'
-            }; // Default fallback style
-
-            if (card.type === 'won') {
-              style = {
-                bg: 'bg-green-100',
-                border: 'border-green-500',
-                text: 'text-green-700',
-                label: '✅ Won'
+              let style = {
+                bg: 'bg-light',
+                border: 'border-secondary',
+                text: 'text-secondary',
+                label: '🟤 Starter'
               };
-            } else if (card.type === 'lost') {
-              style = {
-                bg: 'bg-red-100',
-                border: 'border-red-500',
-                text: 'text-red-700',
-                label: '❌ Missed'
-              };
-            }
 
-            return (
-              <td key={`td-${i}`} className="align-top p-2">
-                <div className={`border p-2 w-44 shadow text-center rounded ${style.bg} ${style.border}`}>
-                  <img
-                    src={card.image_url}
-                    alt={card.name}
-                    style={{ height: '350px', objectFit: 'contain' }}
-                    className="mx-auto mb-2"
-                  />
-                  <div className="text-sm font-medium">{card.name}</div>
-                  <div className="text-xs text-gray-500">Bad Luck Index: {card.bad_luck_index}</div>
-                  <div className={`text-xs font-semibold mt-1 ${style.text}`}>
-                    {style.label}
-                  </div>
-                </div>
-              </td>
-            );
+              if (card.type === 'won') {
+                style = {
+                  bg: 'bg-success',
+                  border: 'border-success',
+                  text: 'text-success',
+                  label: '✅ Won'
+                };
+              } else if (card.type === 'lost') {
+                style = {
+                  bg: 'bg-danger',
+                  border: 'border-danger',
+                  text: 'text-danger',
+                  label: '❌ Missed'
+                };
+              }
+
+              return (
+                <Col key={i} xs={12} sm={6} md={4} lg={3}>
+                  <Card
+                    border={style.border.replace('border-', '')}  // 'success' / 'danger' / 'secondary'
+                    className="text-center h-100"
+                    style={{
+                      fontSize: '14px',
+                      minHeight: '400px',
+                      minWidth: '300px',
+                      backgroundColor: style.bg.includes('bg-') ? undefined : style.bg, // keep Bootstrap color class if using one
+                    }}
+                  >
+                    <Card.Img
+                      variant="top"
+                      src={card.image_url}
+                      alt={card.name}
+                      style={{ height: '450px', objectFit: 'contain' }}
+                    />
+                    <Card.Body className="p-2">
+                      <Card.Title className="mb-1" style={{ fontSize: '1rem' }}>
+                        {card.name}
+                      </Card.Title>
+                      <Card.Text className="text-muted mb-1" style={{ fontSize: '0.85rem' }}>
+                        Bad Luck Index: {card.bad_luck_index}
+                      </Card.Text>
+                      <div className={`fw-bold ${style.text}`} style={{ fontSize: '0.9rem' }}>
+                        {style.label}
+                      </div>
+                    </Card.Body>
+                  </Card>
+
+                </Col>
+              );
             })}
-          </tr>
-          </tbody>
-        </table>
-      )}
-      
-      <Button onClick={handleStartNewRound} style={{fontSize: '2rem'}}>🔁 Back to Dashboard</Button>
+          </Row>
+        )}
+
+        <Row className="mt-5">
+          <Col>
+            <Button variant="primary" onClick={handleStartNewRound} size="lg">
+              🔁 Back to Dashboard
+            </Button>
+          </Col>
+        </Row>
       </div>
+    </div>
     </div>
   );
 }

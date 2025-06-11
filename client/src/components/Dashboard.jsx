@@ -86,7 +86,14 @@ function Dashboard(props) {
         )}
 
         {history.length === 0 ? (
-          <p className="text-center text-muted">No game history found.</p>
+          <div
+          className="alert py-2 mt-3"
+          role="alert"
+          style={{ backgroundColor: '#004466' }}
+          > 
+            <p className="text-center" style={{ fontSize: '4rem', color: 'white'}}>No game history found.</p>
+          </div>
+          
         ) : (
           <div className="space-y-5">
             {history.map((game, index) => (
