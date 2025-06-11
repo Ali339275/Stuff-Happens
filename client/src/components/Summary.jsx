@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { getResultForGame, getGameCards } from '../API/Api';
+import { Button } from 'react-bootstrap';
 
 function Summary(props) {
   const navigate = useNavigate();
@@ -119,12 +120,7 @@ function Summary(props) {
         </table>
       )}
       
-      <button
-        onClick={handleStartNewRound}
-        className="mt-8 bg-blue-500 hover:bg-blue-600 text-white px-6 py-3 rounded shadow"
-      >
-        🔁 Back to Dashboard
-      </button>
+      <Button onClick={handleStartNewRound} style={{fontSize: '2rem'}}>🔁 Back to Dashboard</Button>
       </div>
     </div>
   );

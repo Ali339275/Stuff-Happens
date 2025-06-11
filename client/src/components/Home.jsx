@@ -1,7 +1,9 @@
 import { useNavigate } from "react-router-dom";
+import Button from 'react-bootstrap/Button';
 
 export default function Home() {
   const navigate = useNavigate();
+
 
   return (
     <div style={styles.container}>
@@ -11,8 +13,13 @@ export default function Home() {
         style={styles.backgroundImage}
       />
       <div style={styles.overlay}>
-        <button onClick={() => navigate('/demo')} style={styles.button}>Demo</button>
-        <button onClick={() => navigate('/login')} style={styles.button}>Login</button>
+        <div style={styles.topButtons}>
+          <Button variant="primary" style={styles.button} onClick={() => navigate('/demo')}>Demo</Button>
+          <Button variant="primary" style={styles.button} onClick={() => navigate('/login')}>Login</Button>
+        </div>
+        <Button variant="danger" style={{ ...styles.button, marginTop: '1.5rem' }} onClick={() => navigate('/Instructions')}>
+          Game Instructions
+        </Button>
       </div>
     </div>
   );
@@ -43,16 +50,16 @@ const styles = {
       transform: 'translate(-50%, -50%)',
       zIndex: 1,
       display: 'flex',
+      flexDirection: 'column',
+      alignItems: 'center',
+      gap: '2rem',
+    },
+    topButtons: {
+      display: 'flex',
       gap: '2rem',
     },
     button: {
-      backgroundColor: '#004466',
-      color: 'white',
-      padding: '1.2rem 2.5rem',  // bigger padding for larger size
-      fontSize: '1.2rem',       // larger text
-      border: 'none',
-      borderRadius: '8px',
-      cursor: 'pointer',
-      boxShadow: '0px 4px 10px rgba(0,0,0,0.2)',
-    }
+      fontSize: '1.5rem',       // ~2x default size
+      padding: '1rem 2rem',
+    },
 };

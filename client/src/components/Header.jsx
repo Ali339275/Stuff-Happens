@@ -1,5 +1,5 @@
 import { useNavigate } from "react-router-dom";
-
+import {Button} from "react-bootstrap";
 function Header(props) {
   const navigate = useNavigate();
 
@@ -22,12 +22,17 @@ function Header(props) {
   <h1 style={styles.title}>Welcome to Stuff Happens!</h1>
   
   {props.user && (
-    <h1>Hello {props.user.username}</h1> 
+    <div className="d-flex justify-content-center w-100" style={{ marginLeft: '-140px' }}>
+    <h1 className="text-center text-4xl font-bold">
+      Hello {props.user.username}
+    </h1>
+  </div>
   )}
   
-  <button onClick={handleLogout} style={styles.button}>
-    Logout
-  </button>
+  {props.gameId && (  
+     <Button variant="danger" onClick={handleLogout}>Logout</Button>
+  )}
+ 
 </header>
   );
 }

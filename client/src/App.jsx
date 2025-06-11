@@ -3,6 +3,7 @@ import Home from './components/Home';
 import Login from "./components/Login"
 import Demo from "./components/Demo"
 import Game from "./components/Game"
+import Instructions from './components/Instructions';
 import Dashboard from './components/Dashboard';
 import Summary from './components/Summary';
 import { Routes, Route, useNavigate } from 'react-router-dom';
@@ -47,12 +48,13 @@ function App() {
 
   return (
     <>
-      <Header onLogout={handleLogout} user={user} setUser={setUser} />
+      <Header onLogout={handleLogout} user={user} setUser={setUser} gameId={gameId}/>
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/login" element={<Login handleLogin={handleLogin} user={user} />} />
-        <Route path="/login/dashboard" element={<Dashboard user={user} setUser={setUser} setGameId={setGameId} />} />
         <Route path="/demo" element={<Demo />} />
+        <Route path="/instructions" element={<Instructions />} />
+        <Route path="/login/dashboard" element={<Dashboard user={user} setUser={setUser} setGameId={setGameId} />} />
         <Route path="/login/dashboard/game" element={<Game user={user} setUser={setUser} gameId={gameId} />} />
         <Route path="/login/dashboard/game/:gameId/summary" element={<Summary user={user} gameId={gameId} />} />
       </Routes>

@@ -269,7 +269,7 @@ function Game({ user, gameId }) {
       </Button>
       </div>
 
-      <div style={{ fontSize: '28px', fontWeight: 'bold', color: 'beige' }}>
+      <div style={{ fontSize: '34px', fontWeight: 'bold', color: 'beige' }}>
         ✅ Won: {correct} / 3 | ❌ Missed: {failures} / 3
       </div>
 

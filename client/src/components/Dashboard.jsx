@@ -63,9 +63,6 @@ function Dashboard(props) {
       }}
     >
       <Container className="py-5">
-        <h1 className="text-center text-4xl font-bold text-dark mb-5">
-          Welcome, {user.username}!
-        </h1>
 
         <div className="d-flex flex-column align-items-center mb-5">
           <Button
@@ -74,8 +71,8 @@ function Dashboard(props) {
             className="mb-3"
             style={{
               padding: '12px 24px',
-              fontSize: '18px',
-              borderRadius: '999px',
+              fontSize: '2rem',
+              borderRadius: '99px',
               boxShadow: '0 4px 6px rgba(0, 0, 0, 0.1)',
             }}
           >
@@ -119,28 +116,29 @@ function Dashboard(props) {
                     }
 
                     return (
-                      <Col key={i} xs={6} sm={4} md={3} lg={2} className="mb-3">
+                      <Col key={i} xs={6} sm={4} md={3} lg={3} xl={2} className="mb-3">
                         <Card
                           border={border}
                           className="text-center h-100"
-                          style={{ fontSize: '12px' }}
+                          style={{ 
+                            fontSize: '14px',   
+                            minHeight: '350px',       // increase height 
+                            minWidth: '200px',        // increase width
+                            padding: '0.5rem'
+                            }}
                         >
                           <Card.Img
                             variant="top"
-                            src={card.imageUrl}
+                            src={card.image_url}
                             alt={card.cardName}
                             style={{
-                              height: '100px',
+                              height: '250px',
                               objectFit: 'contain',
-                              padding: '0.5rem',
                             }}
                           />
                           <Card.Body className="p-2">
-                            <Card.Title className="mb-1" style={{ fontSize: '0.8rem' }}>
-                              {card.cardName}
-                            </Card.Title>
                             <Card.Text className="text-muted mb-1" style={{ fontSize: '0.7rem' }}>
-                              Bad Luck Index: {card.badLuckIndex}
+                              Bad Luck Index: {card.cardIndex}
                             </Card.Text>
                             <div className={`fw-bold ${textClass}`} style={{ fontSize: '0.75rem' }}>
                               {label}

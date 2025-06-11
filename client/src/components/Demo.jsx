@@ -62,7 +62,7 @@ function DemoGame() {
     const correctIndex = indices.findIndex(i => currentCard.bad_luck_index < i);
     const correctPos = correctIndex === -1 ? indices.length : correctIndex;
     const wasCorrect = pos === correctPos;
-    setResult(wasCorrect ? '✅ Correct!' : `❌ Wrong! Should be at position ${correctPos}`);
+    setResult(wasCorrect ? '✅ Correct!' : `❌ Wrong! `);
     setGameOver(true);
     setSubmitting(false);
   };
@@ -100,7 +100,7 @@ function DemoGame() {
 
   return (
     <>
-    {gameOver && (
+      {gameOver && (
         <div
           style={{
             backgroundImage: `url('/login_image.png')`,
@@ -114,147 +114,160 @@ function DemoGame() {
             alignItems: 'center',
           }}
         >
+          <div
+            style={{
+              display: 'flex',
+              flexDirection: 'column',
+              alignItems: 'center',         // Center horizontally
+              justifyContent: 'center',     // Optional: Center vertically
+              minHeight: '100vh',           // Optional: Fill screen vertically
+            }}
+          >
+            {(result != 'Correct!') && (
+              <div style={{ fontSize: '48px', fontWeight: 'bold', color: 'crimson' }}>
+                {result}
+              </div>
+            )}
+            {(result == 'Correct!') && (
+              <div style={{ fontSize: '48px', fontWeight: 'bold', color: 'green' }}>
+                {result}
+              </div>
+            )}
             <div
               style={{
-                display: 'flex',
-                flexDirection: 'column',
-                alignItems: 'center',         // Center horizontally
-                justifyContent: 'center',     // Optional: Center vertically
-                minHeight: '100vh',           // Optional: Fill screen vertically
+                fontSize: '48px',
+                fontWeight: 'bold',
+                color: 'crimson',
+                backgroundColor: 'rgba(255, 255, 255, 0.5)',
+                padding: '20px',
+                borderRadius: '12px',
+                textAlign: 'center',
               }}
-              >
-              <div
-                style={{
-                  fontSize: '48px',
-                  fontWeight: 'bold',
-                  color: 'crimson',
-                  backgroundColor: 'rgba(255, 255, 255, 0.5)',
-                  padding: '20px',
-                  borderRadius: '12px',
-                  textAlign: 'center',
-                }}
-                >
-                Game Over! Please return to Home page
-              </div>
+            >
+              Game Over! Please return to Home page
+            </div>
 
+            <Button
+              variant="danger"
+              onClick={handleReturnHome}
+              style={{ marginTop: '20px', padding: '12px 24px', fontSize: '18px' }}
+            >
+              Return Home
+            </Button>
+          </div>
+        </div>
+      )}
+
+      {!gameOver && (
+        <div
+          style={{
+            backgroundImage: `url('/login_image.png')`,
+            backgroundSize: 'cover',
+            backgroundRepeat: 'no-repeat',
+            backgroundPosition: 'center',
+            minHeight: '140vh',
+            width: '100%',
+          }}
+        >
+          <div className="p-6 text-center max-w-4xl mx-auto">
+            <table className="mx-auto mb-8">
+              <thead>
+                <tr>
+                  {initialCards.map((card, i) => (
+                    <th key={`th-${i}`} className="text-center px-4 text-sm text-gray-500">
+                      Position {i}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  {initialCards.map((card, i) => (
+                    <td key={`td-${i}`} className="align-top p-2">
+                      <div className="border p-2 w-18 shadow bg-yellow-100 text-center">
+                        <img
+                          src={card.image_url}
+                          alt={card.name}
+                          style={{ height: '600px', objectFit: 'contain' }} // Inline styles for height and object-fit
+                          className="mx-auto mb-1"
+                        />
+                        <div style={{ fontSize: '28px', fontWeight: 'bold', color: 'beige' }}>
+                          Bad Luck Index: {card.bad_luck_index}</div>
+                      </div>
+                    </td>
+                  ))}
+                </tr>
+              </tbody>
+            </table>
+
+            {currentCard && (
+              <div className="mb-6 text-center">
+                <div style={{ fontSize: '28px', fontWeight: 'bold', color: 'beige' }}>
+                  Time Left: {timeLeft}s
+                </div>
+
+                <div style={{ fontSize: '28px', fontWeight: 'bold', color: 'beige' }}>🆕 New Situation</div>
+                <img
+                  src={currentCard.image_url}
+                  alt={currentCard.name}
+                  style={{ height: '600px', objectFit: 'contain' }} // Inline styles for height and object-fit
+                  className="mx-auto mb-2"
+                />
+                <div></div>
+                <input
+                  type="number"
+                  min="0"
+                  max={initialCards.length}
+                  value={guess}
+                  onChange={(e) => setGuess(e.target.value)}
+                  style={{
+                    width: '300px',
+                    height: '50px',
+                    fontSize: '20px',
+                    padding: '10px',
+                    border: '1px solid #ccc',
+                    borderRadius: '8px',
+                  }}
+                  placeholder={`Enter position (0 to ${initialCards.length})`}
+                />
+                <div>
+                  <Button
+                    onClick={handleGuessSubmit}
+                    variant="success"
+                    className="ml-2 px-4 py-2"
+                    disabled={submitting || !canSubmit}
+                  >
+                    Submit
+                  </Button>
+                </div>
+              </div>
+            )}
+            <div className="mb-6">
               <Button
-                variant="danger"
-                onClick={handleReturnHome}
-                style={{ marginTop: '20px', padding: '12px 24px', fontSize: '18px' }}
+                onClick={fetchDemoCard}
+                disabled={gameOver}
+                variant={gameOver ? 'secondary' : 'primary'}
+                className="px-4 py-2"
               >
-                Return Home
+                🎲 Get New Card
               </Button>
             </div>
-        </div>
-      )}
 
-    <div
-      style={{
-        backgroundImage: `url('/login_image.png')`,
-        backgroundSize: 'cover',
-        backgroundRepeat: 'no-repeat',
-        backgroundPosition: 'center',
-        minHeight: '140vh',
-        width: '100%',
-      }}
-    >
-    <div className="p-6 text-center max-w-4xl mx-auto">
-      <table className="mx-auto mb-8">
-          <thead>
-            <tr>
-              {initialCards.map((card, i) => (
-                <th key={`th-${i}`} className="text-center px-4 text-sm text-gray-500">
-                  Position {i}
-                </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              {initialCards.map((card, i) => (
-                <td key={`td-${i}`} className="align-top p-2">
-                  <div className="border p-2 w-18 shadow bg-yellow-100 text-center">
-                    <img
-                      src={card.image_url}
-                      alt={card.name}
-                      style={{ height: '600px', objectFit: 'contain' }} // Inline styles for height and object-fit
-                      className="mx-auto mb-1"
-                    />
-                    <div style={{ fontSize: '28px', fontWeight: 'bold', color: 'beige' }}>
-                      Bad Luck Index: {card.bad_luck_index}</div>
-                  </div>
-                </td>
-              ))}
-            </tr>
-          </tbody>
-        </table>
-
-      {currentCard && (
-        <div className="mb-6 text-center">
-          <div style={{ fontSize: '28px', fontWeight: 'bold', color: 'beige' }}>
-            Time Left: {timeLeft}s
-          </div>
-
-          <div style={{ fontSize: '28px', fontWeight: 'bold', color: 'beige' }}>🆕 New Situation</div>
-          <img 
-            src={currentCard.image_url} 
-            alt={currentCard.name} 
-            style={{ height: '600px', objectFit: 'contain' }} // Inline styles for height and object-fit
-            className="mx-auto mb-2"
-          />
-          <div></div>
-          <input
-            type="number"
-            min="0"
-            max={initialCards.length}
-            value={guess}
-            onChange={(e) => setGuess(e.target.value)}
-            style={{
-              width: '300px',
-              height: '50px',
-              fontSize: '20px',
-              padding: '10px',
-              border: '1px solid #ccc',
-              borderRadius: '8px',
-            }}
-            placeholder={`Enter position (0 to ${initialCards.length})`}
-          />
-          <div>
-          <Button
-            onClick={handleGuessSubmit}
-            variant="success"
-            className="ml-2 px-4 py-2"
-            disabled={submitting || !canSubmit}
-          >
-            Submit
-          </Button>
+            {(result != 'Correct!') && (
+              <div style={{ fontSize: '48px', fontWeight: 'bold', color: 'crimson' }}>
+                {result}
+              </div>
+            )}
+            {(result == 'Correct!') && (
+              <div style={{ fontSize: '48px', fontWeight: 'bold', color: 'green' }}>
+                {result}
+              </div>
+            )}
           </div>
         </div>
-      )}
-      <div className="mb-6">
-      <Button
-        onClick={fetchDemoCard}
-        disabled={gameOver}
-        variant={gameOver ? 'secondary' : 'primary'}
-        className="px-4 py-2"
-      >
-        🎲 Get New Card
-      </Button>
-      </div>
 
-      {(result != 'Correct!') && (
-        <div style={{ fontSize: '48px', fontWeight: 'bold', color: 'crimson' }}>
-          {result}
-        </div>
       )}
-      {(result == 'Correct!') && (
-        <div style={{ fontSize: '48px', fontWeight: 'bold', color: 'green' }}>
-        {result}
-      </div>
-      )}
-    </div>
-  </div>
-  </>
+    </>
   );
 }
 

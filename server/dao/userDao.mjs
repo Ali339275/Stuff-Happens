@@ -89,6 +89,8 @@ const UserDAO = {
           g.status,
           c.name AS cardName,
           gc.type AS cardType,
+          c.image_url AS image_url,
+          c.bad_luck_index AS cardIndex,
           gc.round AS round
         FROM games g
         JOIN gameCards gc ON g.id = gc.game_id
@@ -118,6 +120,8 @@ const UserDAO = {
           game.cards.push({
             cardName: row.cardName,
             cardType: row.cardType,
+            image_url: row.image_url,
+            cardIndex: row.cardIndex,
             round: row.round
           });
   
