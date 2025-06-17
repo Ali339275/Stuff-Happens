@@ -4,28 +4,191 @@
 
 ## React Client Application Routes
 
-- Route `/`: page content and purpose
-- Route `/something/:param`: page content and purpose, param specification
-- ...
+Route /:
+	•	Component: Home
+	•	Purpose: Landing page of the application; provides the general introduction or entry point for users.
+
+Route /login:
+	•	Component: Login
+	•	Purpose: Allows users to log in to their account.
+	•	Props:
+	•	handleLogin: function for submitting login credentials.
+	•	user: current user state (to potentially redirect if already logged in).
+
+Route /demo:
+	•	Component: Demo
+	•	Purpose: Allows anonymous users to play a single-round demonstration of the game without login.
+
+Route /instructions:
+	•	Component: Instructions
+	•	Purpose: Displays game rules, explanation of game flow, and user distinctions (guest vs registered).
+
+Route /login/dashboard:
+	•	Component: Dashboard
+	•	Purpose: Shows user-specific game history and allows the user to start a new game.
+	•	Props:
+	•	user: current logged-in user object.
+	•	setUser: updates the user state.
+	•	setGameId: function to store the selected game ID for the session.
+
+Route /login/dashboard/game:
+	•	Component: Game
+	•	Purpose: Main game interface where the player plays the full game round-by-round.
+	•	Props:
+	•	user: current logged-in user object.
+	•	setUser: updates the user state.
+	•	gameId: current active game session ID.
+
+Route /login/dashboard/game/:gameId/summary:
+	•	Component: Summary
+	•	Purpose: End-of-game summary view showing won cards and outcome of the specific game.
+	•	Param: :gameId — ID of the completed game whose summary should be shown.
+	•	Props:
+	•	user: current user.
+	•	gameId: current or last played game ID.
+	•	setGameId: resets or updates game session tracking.
 
 ## API Server
 
-- POST `/api/something`
-  - request parameters and request body content
-  - response body content
-- GET `/api/something`
-  - request parameters
-  - response body content
-- POST `/api/something`
-  - request parameters and request body content
-  - response body content
-- ...
+### Authentication
+
+#### **POST** `/api/login`
+- **Request Body**:
+  ```json
+  {
+    "username": "string",
+    "password": "string"
+  }
+  ```
+- **Response**:
+  - 200 OK → JSON object with logged-in user details
+  - 401 Unauthorized or error text on failure
+
+#### **POST** `/api/logout`
+- **Request Parameters**: None  
+- **Response**:
+  - 200 OK → `null` (user is logged out)
+
+#### **GET** `/api/login/current`
+- **Request Parameters**: None  
+- **Response**:
+  - 200 OK → current user object if authenticated
+  - 401 → `null`
+
+---
+
+### Game Lifecycle
+
+#### **POST** `/api/user/:userId/game`
+- **Request Body**:
+  ```json
+  {
+    "status": "active",
+    "start_time": "ISO timestamp",
+    "end_time": null,
+    "failures": 0
+  }
+  ```
+- **Response**:
+  - 200 OK → JSON object with the new game info
+
+#### **PUT** `/api/user/:userId/game/:gameId`
+- **Request Body**:
+  ```json
+  {
+    "status": "won" | "lost",
+    "end_time": "ISO timestamp"
+  }
+  ```
+- **Response**:
+  - 200 OK → updated game object
+
+---
+
+### Game State & Cards
+
+#### **GET** `/api/user/:userId/game/:gameId/result`
+- **Response**:
+  - 200 OK → `"won"` or `"lost"`
+
+#### **GET** `/api/user/:userId/game/:gameId/progress`
+- **Response**:
+  - 200 OK → JSON object with game progress
+
+#### **GET** `/api/user/:userId/game/:gameId/allCards`
+- **Response**:
+  - 200 OK → Array of all cards for the game
+
+#### **GET** `/api/user/:userId/game/:gameId/cards/sorted`
+- **Response**:
+  - 200 OK → Player's cards sorted by `bad_luck_index`
+
+#### **GET** `/api/user/:userId/game/:gameId/cards/random-card`
+- **Response**:
+  - 200 OK → Single random card object to guess
+
+#### **POST** `/api/user/:userId/game/:gameId/cards/:cardId`
+- **Request Body**:
+  ```json
+  {
+    "type": "starter" | "won" | "lost",
+    "round": number,
+    "card_index": number
+  }
+  ```
+- **Response**:
+  - 200 OK → Confirmation or inserted card object
+
+#### **GET** `/api/user/:userId/game/:gameId/cards/summary`
+- **Response**:
+  - 200 OK → List of all non-lost cards with round and status
+
+---
+
+### User History
+
+#### **GET** `/api/user/:userId/history`
+- **Response**:
+  - 200 OK → Array of all completed games with card outcomes and total results
+
 
 ## Database Tables
 
-- Table `users` - contains xx yy zz
-- Table `something` - contains ww qq ss
-- ...
+- Table `Users`  
+  - Contains information about users of the system.  
+  - **Fields:**  
+    - `id` (INTEGER, PRIMARY KEY) – unique user ID  
+    - `username` (TEXT, UNIQUE) – user’s chosen username  
+    - `salt` (TEXT) – salt used for password hashing  
+    - `saltedPassword` (TEXT) – hashed password with salt  
+
+- Table `Cards`  
+  - Stores all possible cards used in the game with a "bad luck" score.  
+  - **Fields:**  
+    - `id` (INTEGER, PRIMARY KEY) – unique card ID  
+    - `name` (TEXT) – description of the card event  
+    - `image_url` (TEXT) – file path to the card’s image  
+    - `bad_luck_index` (REAL) – numerical score representing how unlucky the card is  
+
+- Table `Games`  
+  - Represents a single game session played by a user.  
+  - **Fields:**  
+    - `id` (INTEGER, PRIMARY KEY) – unique game ID  
+    - `user_id` (INTEGER) – foreign key to `Users(id)`  
+    - `status` (TEXT) – game status (e.g., in progress, won, lost)  
+    - `start_time` (DATETIME) – timestamp when game started  
+    - `end_time` (DATETIME, nullable) – timestamp when game ended  
+    - `failures` (INTEGER) – number of incorrect guesses  
+
+- Table `GameCards`  
+  - Links cards to specific games and stores metadata about the round.  
+  - **Fields:**  
+    - `id` (INTEGER, PRIMARY KEY) – unique ID for each game-card instance  
+    - `game_id` (INTEGER) – foreign key to `Games(id)`  
+    - `card_id` (INTEGER) – foreign key to `Cards(id)`  
+    - `type` (TEXT) – card type in the game context (e.g., starter, won, lost)  
+    - `round` (INTEGER) – round number when the card was played  
+    - `card_index` (INTEGER) – position of card during the round  
 
 ## Main React Components
 
