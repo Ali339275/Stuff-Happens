@@ -1,6 +1,6 @@
 [![Review Assignment Due Date](https://classroom.github.com/assets/deadline-readme-button-22041afd0340ce965d47ae6ef1cefeee28c7c493a6346c4f15d667ab976d596c.svg)](https://classroom.github.com/a/ArqHNgsV)
-# Exam #N: "Exam Title"
-## Student: s123456 LASTNAME FIRSTNAME 
+# Exam #1: "Stuff Happens"
+## Student: s339275 SHAHIMI ALI ELRIDA
 
 ## React Client Application Routes
 
@@ -54,12 +54,8 @@ Route /login/dashboard/game/:gameId/summary:
 
 #### **POST** `/api/login`
 - **Request Body**:
-  ```json
-  {
-    "username": "string",
-    "password": "string"
-  }
-  ```
+  - username: string
+  - password: string
 - **Response**:
   - 200 OK → JSON object with logged-in user details
   - 401 Unauthorized or error text on failure
@@ -81,25 +77,17 @@ Route /login/dashboard/game/:gameId/summary:
 
 #### **POST** `/api/user/:userId/game`
 - **Request Body**:
-  ```json
-  {
-    "status": "active",
-    "start_time": "ISO timestamp",
-    "end_time": null,
-    "failures": 0
-  }
-  ```
+  - status: "active"
+  - start_time: ISO timestamp
+  - end_time: null
+  - failures: 0
 - **Response**:
   - 200 OK → JSON object with the new game info
 
 #### **PUT** `/api/user/:userId/game/:gameId`
 - **Request Body**:
-  ```json
-  {
-    "status": "won" | "lost",
-    "end_time": "ISO timestamp"
-  }
-  ```
+  - status: "won" or "lost"
+  - end_time: ISO timestamp
 - **Response**:
   - 200 OK → updated game object
 
@@ -129,13 +117,9 @@ Route /login/dashboard/game/:gameId/summary:
 
 #### **POST** `/api/user/:userId/game/:gameId/cards/:cardId`
 - **Request Body**:
-  ```json
-  {
-    "type": "starter" | "won" | "lost",
-    "round": number,
-    "card_index": number
-  }
-  ```
+  - type: "starter", "won", or "lost"
+  - round: number
+  - card_index: number
 - **Response**:
   - 200 OK → Confirmation or inserted card object
 
@@ -192,11 +176,15 @@ Route /login/dashboard/game/:gameId/summary:
 
 ## Main React Components
 
-- `ListOfSomething` (in `List.js`): component purpose and main functionality
-- `GreatButton` (in `GreatButton.js`): component purpose and main functionality
-- ...
-
-(only _main_ components, minor ones may be skipped)
+- `Header` (in `Header.jsx`): Navigation header shown across pages; typically includes links like Demo, Login, and Instructions.
+- `Home` (in `Home.jsx`): Landing page of the app where users start their journey.
+- `Login` (in `Login.jsx`): Form interface for users to authenticate into the platform.
+- `Instructions` (in `Instructions.jsx`): Presents the game rules, structure, and user distinctions (guest vs registered).
+- `Demo` (in `Demo.jsx`): Enables guests to try a single-round version of the game.
+- `Dashboard` (in `Dashboard.jsx`): Shows the user's game history and allows starting a new game session.
+- `Game` (in `Game.jsx`): Core game view where players make decisions about card placement during rounds.
+- `Summary` (in `Summary.jsx`): End-of-game summary component showing collected cards and the final result.
+- `Api` (in `API/Api.jsx`): Contains all API functions used by the client to communicate with the server (authentication, game creation, card retrieval, etc.).
 
 ## Screenshot
 
@@ -204,5 +192,5 @@ Route /login/dashboard/game/:gameId/summary:
 
 ## Users Credentials
 
-- username, password (plus any other requested info)
-- username, password (plus any other requested info)
+- username: ali, password: password
+- username: root, password: userRoot
