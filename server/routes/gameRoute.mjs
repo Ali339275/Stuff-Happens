@@ -179,7 +179,7 @@ gameRouter.get('/:gameId/progress', async (req, res) => {
   }
 });
 
-gameRouter.get('/:gameId/cards', async (req, res) => {
+gameRouter.get('/:gameId/allCards', async (req, res) => {
   const gameId = req.params.gameId;
 
   try {

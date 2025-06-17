@@ -52,6 +52,6 @@ export class GameCard {
     }
 
     static fromRow(row) {
-        return new GameCard(row.id, row.game_id, row.card_id, row.type, row.round, card_index);
+        return new GameCard(row.id, row.game_id, row.card_id, row.type, row.round, row.card_index);
     }
 }

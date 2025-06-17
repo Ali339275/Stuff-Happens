@@ -141,6 +141,18 @@ gameCardRouter.get("/current", async(req, res)=> {
   }
 })
 
+//get summary of cards for a specific game
+gameCardRouter.get('/summary', async (req, res) => {
+  const userId = req.params.userId;
+  try {
+    const gameId = req.params.gameId 
+    const cards = await GameCardDAO.getByGameIdSummary(gameId);
+    res.json(cards);
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
 // 🔹 DELETE /api/user/:userId/game/cards → remove all cards from this user's game
 // gameCardRouter.delete('/', async (req, res) => {
 //   const userId = req.params.userId;

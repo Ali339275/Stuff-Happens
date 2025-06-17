@@ -137,19 +137,11 @@ async function runQuery(sqlQuery) {
 async function setupDatabase() {
     try {
         await runQuery(createCardTable);
-        console.log("Cards Table Created Successfully");
-
         await runQuery(createUserTable);
-        console.log("Users Table Created Successfully");
-
         await runQuery(createGameTable);
-        console.log("Games Table Created Successfully");
-
         await runQuery(createGameCardTable);
-        console.log("GameCards Table Created Successfully");
-
         await runQuery(insertCards);
-        console.log("Cards added successfully");
+        console.log("Database setup completed successfully");
 
     } catch (err) {
         console.error("Error during setup:", err);

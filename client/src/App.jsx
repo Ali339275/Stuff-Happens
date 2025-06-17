@@ -56,7 +56,7 @@ function App() {
         <Route path="/instructions" element={<Instructions />} />
         <Route path="/login/dashboard" element={<Dashboard user={user} setUser={setUser} setGameId={setGameId} />} />
         <Route path="/login/dashboard/game" element={<Game user={user} setUser={setUser} gameId={gameId} />} />
-        <Route path="/login/dashboard/game/:gameId/summary" element={<Summary user={user} gameId={gameId} />} />
+        <Route path="/login/dashboard/game/:gameId/summary" element={<Summary user={user} gameId={gameId} setGameId={setGameId} />} />
       </Routes>
     </>
   );

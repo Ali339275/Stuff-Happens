@@ -6,8 +6,8 @@ POST http://localhost:3001/api/user
 content-type: application/json
 
 {
-    "username": "root",
-    "saltedPassword": "userRoot"
+    "username": "ali",
+    "saltedPassword": "password"
 }
 
 ###
@@ -87,3 +87,7 @@ GET http://localhost:3001/api/user/1748990848369/game/1749071280906/available-ca
 ###
 
 GET http://localhost:3001/api/user/1748990848369/game/1749066296855/result
+
+###
+
+GET http://localhost:3001/api/user/1748990848369/game/1749763107925/cards/summary

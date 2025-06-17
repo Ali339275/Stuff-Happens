@@ -8,7 +8,7 @@ export async function logIn(credentials) {
         password: credentials.password
     }
 
-    //	POST is designed to send data in the body of the request, unlike GET, which puts it in the URL.
+    
     const response = await fetch(URI + `/login`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -173,7 +173,17 @@ export async function getGameProgress(userId, gameId){
 }
 
 export async function getGameCards(userId, gameId){
-  const response = await fetch(URI + `/user/${userId}/game/${gameId}/cards`, {
+  const response = await fetch(URI + `/user/${userId}/game/${gameId}/allCards`, {
+    method: 'GET',
+    credentials: 'include',
+  });
+
+  if (!response.ok) throw new Error('Failed to fetch game cards');
+  return await response.json();
+}
+
+export async function getGameCardsSummary(userId, gameId){
+  const response = await fetch(URI + `/user/${userId}/game/${gameId}/cards/summary`, {
     method: 'GET',
     credentials: 'include',
   });

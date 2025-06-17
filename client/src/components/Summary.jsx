@@ -1,7 +1,10 @@
 import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { getResultForGame, getGameCards } from '../API/Api';
+import { getResultForGame, getGameCards, getGameCardsSummary } from '../API/Api';
 import { Row, Col, Button, Card } from 'react-bootstrap';
+import { createGame } from '../API/Api';
+
+
 function Summary(props) {
   const navigate = useNavigate();
   const [gameResult, setGameResult] = useState(null);
@@ -10,6 +13,7 @@ function Summary(props) {
 
   const user = props.user;
   const gameId = props.gameId;
+  const setGameId = props.setGameId;
 
   useEffect(() => {
     async function fetchSummaryData() {
@@ -17,7 +21,7 @@ function Summary(props) {
         const result = await getResultForGame(user.id, gameId);
         setGameResult(result);
 
-        const playerCards = await getGameCards(user.id, gameId);
+        const playerCards = await getGameCardsSummary(user.id, gameId);
         setCards(playerCards);
       } catch (err) {
         console.error(err);
@@ -30,8 +34,15 @@ function Summary(props) {
     }
   }, [user, gameId]);
 
-  const handleStartNewRound = () => {
-    navigate(`/login/dashboard`);
+  const handleStartNewRound = async() => {
+    try {
+      const result = await createGame(user.id);
+      setGameId(result.gameId);
+      navigate('/login/dashboard/game');
+    } catch (err) {
+      console.error(err);
+      setError('Failed to start a new game');
+    }
   };
 
   if (error) {
@@ -83,7 +94,7 @@ function Summary(props) {
           </Col>
         </Row>
 
-        <h2 className="h4 mb-5 mt-3 font-1" style = {{fontSize: '3rem'}}>Your Cards</h2>
+        <h2 className="h4 mb-5 mt-3 font-1" style = {{fontSize: '3rem', color:'white'}}>Your Cards</h2>
 
         {cards.length === 0 ? (
           <p className="text-muted">No cards found in this game.</p>
@@ -153,7 +164,12 @@ function Summary(props) {
         <Row className="mt-5">
           <Col>
             <Button variant="primary" onClick={handleStartNewRound} size="lg">
-              🔁 Back to Dashboard
+              🔁 Play again
+            </Button>
+          </Col>
+          <Col>
+            <Button variant="primary" onClick={()=> navigate("/login/dashboard")} size="lg">
+              ⬅️ to dashboard
             </Button>
           </Col>
         </Row>

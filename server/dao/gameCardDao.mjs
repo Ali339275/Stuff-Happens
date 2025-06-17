@@ -22,6 +22,27 @@ const GameCardDAO = {
         });
       });
     },
+
+    getByGameIdSummary: (gameId) => {
+      return new Promise((resolve, reject) => {
+        const sql = `
+          SELECT 
+          gc.card_id, 
+          c.name, 
+          c.image_url, 
+          c.bad_luck_index,
+          gc.type
+        FROM GameCards gc, Cards c
+        WHERE gc.game_id = ? AND gc.card_id = c.id AND gc.type != 'lost'
+        ORDER BY c.bad_luck_index ASC;
+        `;
+    
+        db.all(sql, [gameId], (err, rows) => {
+          if (err) reject(err);
+          else resolve(rows); // rows is an array of sorted card objects
+        });
+      });
+    },
   
     insert: (gameCard) => {
       return new Promise((resolve, reject) => {

@@ -36,20 +36,6 @@ function Dashboard(props) {
     }
   };
 
-  const handleLogout = () => {
-    setUser(null);
-    navigate('/login');
-  };
-
-  if (!user) {
-    return (
-      <div className="text-center mt-10">
-        <p className="text-lg font-medium text-gray-700">
-          You must be logged in to view the dashboard.
-        </p>
-      </div>
-    );
-  }
 
   return (
     <div
@@ -150,6 +136,11 @@ function Dashboard(props) {
                             <div className={`fw-bold ${textClass}`} style={{ fontSize: '0.75rem' }}>
                               {label}
                             </div>
+
+                            { (card.round!=0) && (
+                            <div className={`fw-bold ${textClass}`} style={{ fontSize: '0.75rem' }}>
+                              round: { card.round}
+                            </div>)}
                           </Card.Body>
                         </Card>
                       </Col>
