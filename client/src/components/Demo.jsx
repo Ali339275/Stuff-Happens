@@ -118,17 +118,17 @@ function DemoGame() {
             style={{
               display: 'flex',
               flexDirection: 'column',
-              alignItems: 'center',         // Center horizontally
-              justifyContent: 'center',     // Optional: Center vertically
-              minHeight: '100vh',           // Optional: Fill screen vertically
+              alignItems: 'center', 
+              justifyContent: 'center',     
+              minHeight: '100vh',           
             }}
           >
-            {(result != 'Correct!') && (
+            {(result != '✅ Correct!') && (
               <div style={{ fontSize: '48px', fontWeight: 'bold', color: 'crimson' }}>
                 {result}
               </div>
             )}
-            {(result == 'Correct!') && (
+            {(result == '✅ Correct!') && (
               <div style={{ fontSize: '48px', fontWeight: 'bold', color: 'green' }}>
                 {result}
               </div>
@@ -137,7 +137,7 @@ function DemoGame() {
               style={{
                 fontSize: '48px',
                 fontWeight: 'bold',
-                color: 'crimson',
+                color: 'brown',
                 backgroundColor: 'rgba(255, 255, 255, 0.5)',
                 padding: '20px',
                 borderRadius: '12px',

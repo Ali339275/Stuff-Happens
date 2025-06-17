@@ -4,33 +4,6 @@ import crypto from 'crypto';
 
 const UserDAO = {
 
-  getAll: () => {
-    return new Promise((resolve, reject) => {
-      db.all("SELECT * FROM Users", [], (err, rows) => {
-        if (err) return reject(err);
-        resolve(rows.map(User.fromRow));
-      });
-    });
-  },
-
-  getById: (id) => {
-    return new Promise((resolve, reject) => {
-      db.get("SELECT * FROM Users WHERE id = ?", [id], (err, row) => {
-        if (err) return reject(err);
-        resolve(row ? User.fromRow(row) : null);
-      });
-    });
-  },
-
-  getByUsername: (username) => {
-    return new Promise((resolve, reject) => {
-      db.get("SELECT * FROM Users WHERE username = ?", [username], (err, row) => {
-        if (err) return reject(err);
-        resolve(row ? User.fromRow(row) : null);
-      });
-    });
-  },
-
  
   insert: (user) => {
     return new Promise((resolve, reject) => {
@@ -42,15 +15,6 @@ const UserDAO = {
           resolve(this.lastID);
         }
       );
-    });
-  },
-
-  deleteById: (id) => {
-    return new Promise((resolve, reject) => {
-      db.run("DELETE FROM Users WHERE id = ?", [id], function (err) {
-        if (err) return reject(err);
-        resolve(this.changes > 0);
-      });
     });
   },
 

@@ -29,7 +29,7 @@ function Header(props) {
   </div>
   )}
   
-  {props.gameId && (  
+  {props.user && (  
      <Button variant="danger" onClick={handleLogout}>Logout</Button>
   )}
  

@@ -3,15 +3,6 @@ import {GameCard} from "../models.mjs"
 import {Card} from "../models.mjs"
 
 const GameCardDAO = {
-
-    getAll: () => {
-      return new Promise((resolve, reject) => {
-        db.all("SELECT * FROM GameCards", [], (err, rows) => {
-          if (err) return reject(err);
-          resolve(rows.map(GameCard.fromRow));
-        });
-      });
-    },
   
     //get cards by gameId 
     getByGameId: (gameId) => {
@@ -157,15 +148,6 @@ const GameCardDAO = {
       });
     }
 
-
-    // deleteByGameId: (gameId) => {
-    //   return new Promise((resolve, reject) => {
-    //     db.run("DELETE FROM GameCards WHERE game_id = ?", [gameId], function (err) {
-    //       if (err) return reject(err);
-    //       resolve(this.changes); // number of rows deleted
-    //     });
-    //   });
-    // }
   };
   
   export default GameCardDAO;

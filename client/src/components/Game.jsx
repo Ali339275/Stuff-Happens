@@ -115,9 +115,6 @@ function Game({ user, gameId }) {
         round,
         card_index: currentCard.bad_luck_index});
 
-      console.log("round: ", round)
-      console.log("index", currentCard.bad_luck_index)
-
       if (wasCorrect) {
         const updatedCards = [...initialCards, currentCard].sort((a, b) => a.bad_luck_index - b.bad_luck_index);
         setCorrect(prev => prev + 1);

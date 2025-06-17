@@ -129,7 +129,7 @@ const styles = {
     },
     button: {
         position: 'relative',
-        fontSize: '1.5rem',       // ~2x default size
+        fontSize: '1.5rem',       // 2x default size
         padding: '1rem 2rem',
         marginTop: '1.5rem'
     },

@@ -29,22 +29,6 @@ function App() {
     navigate("/login");
   };
 
-  // useEffect(() => {
-  //   async function checkLogin() {
-  //     try {
-  //       const currentUser = await getCurrentUser();
-  //       if (currentUser) {
-  //         setUser(currentUser);
-  //       }
-
-  //     } catch (err) {
-  //       // Don't console error unless you want to debug
-  //       setUser(null);
-  //     }
-  //   }
-  
-  //   checkLogin();
-  // }, []);
 
   return (
     <>

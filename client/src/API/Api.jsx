@@ -50,6 +50,19 @@ export async function getCurrentUser() {
   }
 
 
+export async function getUserHistory(userId){
+    const response = await fetch(URI + `/user/${userId}/history`, {
+        method: 'GET',
+        credentials: 'include',
+    })
+
+    if (!response.ok) throw new Error('Unexpected server error');
+  
+    return await response.json();
+
+}
+
+
 //this will create a new game in Games table and will generate 3 radnom cards for this game 
 export async function createGame(userId) {
     const response = await fetch(URI + `/user/${userId}/game`, {
@@ -69,7 +82,58 @@ export async function createGame(userId) {
     if (!response.ok) throw new Error('Unexpected server error');
   
     return await response.json();
-  }
+}
+
+export async function updateGameStatus(userId, gameId, status) {
+    const response = await fetch(URI + `/user/${userId}/game/${gameId}`, {
+      method: 'PUT',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      credentials: 'include',
+      body: JSON.stringify({ status, end_time: new Date().toISOString() }),
+    });
+  
+    if (!response.ok) throw new Error('Failed to update game status');
+    return await response.json();
+}
+
+
+export async function getResultForGame(userId, gameId) {
+  const response = await fetch(URI + `/user/${userId}/game/${gameId}/result`, {
+    method: 'GET',
+    credentials: 'include',
+  });
+
+  if (!response.ok) throw new Error('Failed to get game result');
+
+  const data = await response.json();
+  return data; // returns string "won" or "lost"
+}
+
+
+export async function getGameProgress(userId, gameId){
+  const response = await fetch(URI + `/user/${userId}/game/${gameId}/progress`, {
+    method: 'GET',
+    credentials: 'include',
+  });
+
+  if(!response.ok) throw new Error('Failed to fetch game progress');
+  return await response.json();
+}
+
+
+export async function getGameCards(userId, gameId){
+  const response = await fetch(URI + `/user/${userId}/game/${gameId}/allCards`, {
+    method: 'GET',
+    credentials: 'include',
+  });
+
+  if (!response.ok) throw new Error('Failed to fetch game cards');
+  return await response.json();
+}
+
+
 
 //cards for specific game
 export async function getCardsForGame(userId, gameId){
@@ -87,20 +151,8 @@ export async function getCardsForGame(userId, gameId){
 
 }
 
-export async function getUserHistory(userId){
-    const response = await fetch(URI + `/user/${userId}/history`, {
-        method: 'GET',
-        credentials: 'include',
-    })
 
-    if (!response.ok) throw new Error('Unexpected server error');
-  
-    return await response.json();
-
-}
-
-
-  export async function getRandomCardForGame(userId, gameId) {
+export async function getRandomCardForGame(userId, gameId) {
     const response = await fetch(URI + `/user/${userId}/game/${gameId}/cards/random-card`, {
       method: 'GET',
       credentials: 'include',
@@ -109,7 +161,7 @@ export async function getUserHistory(userId){
     if (!response.ok) throw new Error('Unexpected server error');
   
     return await response.json(); // single card object
-  }
+}
 
 export async function insertGameCard(userId, gameId, cardId, updates) {
     const response = await fetch(URI+ `/user/${userId}/game/${gameId}/cards/${cardId}`, {
@@ -123,34 +175,8 @@ export async function insertGameCard(userId, gameId, cardId, updates) {
   
     if (!response.ok) throw new Error('Failed to update game card');
     return await response.json();
-  }
+}
 
-export async function updateGameStatus(userId, gameId, status) {
-    const response = await fetch(URI + `/user/${userId}/game/${gameId}`, {
-      method: 'PUT',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      credentials: 'include',
-      body: JSON.stringify({ status, end_time: new Date().toISOString() }),
-    });
-  
-    if (!response.ok) throw new Error('Failed to update game status');
-    return await response.json();
-  }
-
-
-export async function getResultForGame(userId, gameId) {
-      const response = await fetch(URI + `/user/${userId}/game/${gameId}/result`, {
-        method: 'GET',
-        credentials: 'include',
-      });
-    
-      if (!response.ok) throw new Error('Failed to get game result');
-    
-      const data = await response.json();
-      return data; // returns string "won" or "lost"
-    }
 
 export async function getSortedCardsForGame(userId, gameId) {
       const response = await fetch(URI+ `/user/${userId}/game/${gameId}/cards/sorted`, {
@@ -160,27 +186,8 @@ export async function getSortedCardsForGame(userId, gameId) {
     
       if (!response.ok) throw new Error('Failed to fetch sorted cards');
       return await response.json();
-    }
-
-export async function getGameProgress(userId, gameId){
-  const response = await fetch(URI + `/user/${userId}/game/${gameId}/progress`, {
-    method: 'GET',
-    credentials: 'include',
-  });
-
-  if(!response.ok) throw new Error('Failed to fetch game progress');
-  return await response.json();
 }
 
-export async function getGameCards(userId, gameId){
-  const response = await fetch(URI + `/user/${userId}/game/${gameId}/allCards`, {
-    method: 'GET',
-    credentials: 'include',
-  });
-
-  if (!response.ok) throw new Error('Failed to fetch game cards');
-  return await response.json();
-}
 
 export async function getGameCardsSummary(userId, gameId){
   const response = await fetch(URI + `/user/${userId}/game/${gameId}/cards/summary`, {

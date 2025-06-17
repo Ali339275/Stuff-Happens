@@ -7,19 +7,8 @@ import db from '../create_database.mjs'
 
 const gameRouter = express.Router({ mergeParams: true });
 
-//  GET /api/user/:userId/game → get the user's single game
-gameRouter.get('/', async (req, res) => {
-  const userId = req.params.userId;
-  try {
-    const games = await GameDAO.getByUserId(userId);
-    if (games.length > 0) res.json(games);
-    else res.status(404).json({ error: 'Game not found for this user' });
-  } catch (err) {
-    res.status(500).json({ error: err.message });
-  }
-});
 
-//  POST /api/user/:userId/game → create game for user
+//  POST /api/user/:userId/game  create game for user
 gameRouter.post('/', async (req, res) => {
   const userId = req.params.userId;
   const {status, start_time, end_time, failures } = req.body;
@@ -55,7 +44,7 @@ gameRouter.post('/', async (req, res) => {
   }
 });
 
-//  PUT /api/user/:userId/game → update user's game
+//  PUT /api/user/:userId/game  update game satus and end time
 gameRouter.put('/:gameId', async (req, res) => {
   const gameId = req.params.gameId;
   const { status, end_time } = req.body;
@@ -66,34 +55,6 @@ gameRouter.put('/:gameId', async (req, res) => {
     if (updated) res.status(200).json({ message: 'Game status updated' });
     else res.status(400).json({ error: 'Update failed' });
 
-  } catch (err) {
-    res.status(500).json({ error: err.message });
-  }
-});
-
-// gameRouter.put('/:gameId/end', async (req, res) => {
-//   const  gameId  = req.params.gameId;
-//   const { outcome}  = req.body;
-
-//   if (!outcome) {
-//     return res.status(400).json({ error: 'Outcome is required' });
-//   }
-
-//   try {
-//     await GameDAO.endGame(gameId, outcome);
-//     res.status(200).json({ message: 'Game ended successfully' });
-//   } catch (err) {
-//     res.status(500).json({ error: 'Failed to end game', details: err.message });
-//   }
-// });
-
-//for test use
-gameRouter.get('/:gameId/available-cards', async (req, res) => {
-  const gameId = req.params.gameId;
-  console.log(gameId)
-  try {
-    const availableCards = await CardDAO.getAvailableCardsForGame(gameId);
-    res.json(availableCards);
   } catch (err) {
     res.status(500).json({ error: err.message });
   }
@@ -110,46 +71,6 @@ gameRouter.get('/:gameId/result', async(req, res) => {
     res.status(500).json({error: err.message});
   }
 })
-
-// gameRouter.put('/:gameId', async (req, res) => {
-//   const { userId, gameId } = req.params;
-//   const { status } = req.body;
-
-
-
-//   try {
-//     const sql = `UPDATE Games SET status = ? WHERE id = ? AND user_id = ?`;
-//     db.run(sql, [status, gameId, userId], function (err) {
-//       if (err) {
-//         return res.status(500).json({ error: 'Database error', details: err.message });
-//       }
-//       res.json({ message: 'Game status updated successfully' });
-//     });
-//   } catch (err) {
-//     res.status(500).json({ error: 'Unexpected server error', details: err.message });
-//   }
-// });
-
-// gameRouter.get('/:gameId/result', async (req, res) => {
-//   const gameId = req.params.gameId;
-
-//   try {
-//     const sql = `SELECT status FROM Games WHERE id = ?`;
-//     db.run(sql, [gameId], function (err, row) {
-//       if (err) {
-//         return res.status(500).json({ error: 'Database error', details: err.message });
-//       }
-//       if (!row) {
-//         return res.status(404).json({ error: 'Game not found' });
-//       }
-//       res.json({ status: row.status });
-//     });
-//     res.json(availableCards);
-//   } catch (err) {
-//     res.status(500).json({ error: err.message });
-//   }
-// });
-
 
 gameRouter.get('/:gameId/progress', async (req, res) => {
   const { userId, gameId } = req.params;
