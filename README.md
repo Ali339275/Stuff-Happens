@@ -188,7 +188,12 @@ Route /login/dashboard/game/:gameId/summary:
 
 ## Screenshot
 
-![Screenshot](./img/screenshot.jpg)
+**In-Game View:**  
+![In-Game Screenshot](client/src/images/durinGame.png)
+
+**User History View:**  
+![User History Screenshot](client/src/images/userHistory.png)
+
 
 ## Users Credentials
 
