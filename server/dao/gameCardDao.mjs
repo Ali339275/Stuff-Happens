@@ -30,7 +30,7 @@ const GameCardDAO = {
     
         db.all(sql, [gameId], (err, rows) => {
           if (err) reject(err);
-          else resolve(rows); // rows is an array of sorted card objects
+          else resolve(rows); 
         });
       });
     },
@@ -81,7 +81,7 @@ const GameCardDAO = {
     
         db.all(sql, [gameId], (err, rows) => {
           if (err) reject(err);
-          else resolve(rows); // rows is an array of sorted card objects
+          else resolve(rows); 
         });
       });
     },
@@ -91,14 +91,14 @@ const GameCardDAO = {
         const fields = [];
         const values = [];
     
-        // Build SET clause dynamically
+   
         for (const key in updates) {
           fields.push(`${key} = ?`);
           values.push(updates[key]);
         }
     
         if (fields.length === 0) {
-          return resolve(false); // Nothing to update
+          return resolve(false); 
         }
     
         const updateSql = `
@@ -112,20 +112,20 @@ const GameCardDAO = {
           VALUES (?, ?, ${fields.map(() => '?').join(', ')})
         `;
     
-        // Check if this card exists in the table
+
         const checkSql = `SELECT * FROM GameCards WHERE game_id = ? AND card_id = ?`;
     
         db.get(checkSql, [gameId, cardId], (err, row) => {
           if (err) return reject(err);
     
           if (row) {
-            // Card exists → update it
+
             db.run(updateSql, [...values, gameId, cardId], function (err) {
               if (err) reject(err);
               else resolve(this.changes > 0);
             });
           } else {
-            // Card doesn't exist → insert it
+
             db.run(insertSql, [gameId, cardId, ...values], function (err) {
               if (err) reject(err);
               else resolve(true);
@@ -143,7 +143,7 @@ const GameCardDAO = {
         `;
         db.get(sql, [gameId, round], (err, row) => {
           if (err) reject(err);
-          else resolve(row); // single object or null
+          else resolve(row);
         });
       });
     }

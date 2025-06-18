@@ -67,8 +67,7 @@ const UserDAO = {
         if (err) return reject(err);
   
         const history = [];
-  
-        // Group rows by gameId
+
         for (const row of rows) {
           let game = history.find(g => g.gameId === row.gameId);
           if (!game) {

@@ -41,22 +41,3 @@ loginRouter.get('/current', (req, res) => {
 });
 
 export default loginRouter;
-
-
-
-
-// 1.	Frontend calls fetch('/api/login') with credentials.
-// 2.	The server receives the request and:
-// •	Uses passport-local to check username/password.
-// •	If credentials are valid, it passes the user object to req.login().
-// 3.	req.login(user):
-// •	Calls passport.serializeUser(user, cb).
-// •	The result (usually user.id or the full user object) is stored in the session.
-// •	A session ID is stored in a cookie (connect.sid) and sent back in the response.
-// 4.	Browser stores the session cookie (connect.sid) automatically — only if:
-// •	credentials: 'include' is set in fetch
-// •	express-session + cors are configured with credentials: true
-// 5.	On later requests:
-// •	The browser sends the cookie back automatically.
-// •	passport.session() retrieves the session using that ID.
-// •	passport.deserializeUser() runs, and req.user is rehydrated with the full user object.

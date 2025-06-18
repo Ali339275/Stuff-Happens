@@ -39,13 +39,13 @@ const styles = {
       width: '100%',
       height: '100%',
       objectFit: 'cover',
-      transform: 'scale(1.0)',      // 👈 zoom out the image
+      transform: 'scale(1.0)',    
       transformOrigin: 'center',
       zIndex: 0,
     },
     overlay: {
       position: 'absolute',
-      top: '75%',  // moved lower (was 60%)
+      top: '75%',  
       left: '50%',
       transform: 'translate(-50%, -50%)',
       zIndex: 1,
@@ -59,7 +59,7 @@ const styles = {
       gap: '2rem',
     },
     button: {
-      fontSize: '1.5rem',       // ~2x default size
+      fontSize: '1.5rem',       
       padding: '1rem 2rem',
     },
 };

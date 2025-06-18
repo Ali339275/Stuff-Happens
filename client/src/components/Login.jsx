@@ -14,7 +14,7 @@ function Login(props) {
     setError('');
     try {
       await props.handleLogin(credentials);
-      navigate('/login/dashboard'); //go to game
+      navigate('/login/dashboard'); 
     } catch (err) {
       setError("Invalid credentials");
     }
@@ -24,7 +24,7 @@ function Login(props) {
     <Container
         fluid
         className="d-flex justify-content-center align-items-center"
-        style={{ height: '100vh' }} // Full screen height
+        style={{ height: '100vh' }} 
         >
         <img 
             src="/login_image.png"

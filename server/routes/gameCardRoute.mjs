@@ -7,7 +7,7 @@ const gameCardRouter = express.Router({ mergeParams: true });
 
 
 
-// 🔹 POST /api/user/:userId/game/cards → add new card to user's game
+
 gameCardRouter.post('/', async (req, res) => {
   const userId = req.params.userId;
   const gameId = req.params.gameId;
@@ -32,7 +32,7 @@ gameCardRouter.post('/insert/:cardId', async (req, res) => {
   const { type, round, card_index } = req.body;
 
   try {
-    const id = Date.now(); // or use UUID if preferred
+    const id = Date.now();
 
     const gameCard = {
       id,
@@ -63,7 +63,7 @@ gameCardRouter.post('/:cardId', async (req, res) => {
   const updates = req.body;
 
   try {
-    // You can also validate here: e.g., that 'round' is a number, 'type' is one of 'starter', 'won', 'lost', etc.
+  
     const updated = await GameCardDAO.updateGameCard(gameId, cardId, updates);
 
     if (!updated) {

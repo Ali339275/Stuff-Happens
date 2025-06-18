@@ -4,14 +4,6 @@ import {Game, Card, GameCard, User} from '../models.mjs';
 
 const GameDAO = {
 
-  // getAll: () => {
-  //   return new Promise((resolve, reject) => {
-  //     db.all("SELECT * FROM Games", [], (err, rows) => {
-  //       if (err) return reject(err);
-  //       resolve(rows.map(Game.fromRow));
-  //     });
-  //   });
-  // },
 
   
   getById: (id) => {
@@ -24,14 +16,6 @@ const GameDAO = {
   },
 
   
-  // getByUserId: (userId) => {
-  //   return new Promise((resolve, reject) => {
-  //     db.all("SELECT * FROM Games WHERE user_id = ?", [userId], (err, rows) => {
-  //       if (err) return reject(err);
-  //       resolve(rows.map(Game.fromRow));
-  //     });
-  //   });
-  // },
 
   insert: (game) => {
     return new Promise((resolve, reject) => {
@@ -73,7 +57,7 @@ const GameDAO = {
   
       db.get(sql, [gameId], (err, row) => {
         if (err) reject(err);
-        else resolve(row); // row = { correct: number, failures: number, round: number }
+        else resolve(row);
       });
     });
   },
@@ -87,8 +71,8 @@ const GameDAO = {
   
       db.get(sql, [gameId, userId], (err, row) => {
         if (err) return reject(err);
-        if (!row) return resolve(null); // game not found
-        resolve(row.status); // return the 'status' string directly
+        if (!row) return resolve(null); 
+        resolve(row.status); 
       });
     });
   },

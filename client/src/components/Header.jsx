@@ -7,11 +7,11 @@ function Header(props) {
     try {
       await fetch("http://localhost:3001/api/login/logout", {
         method: "POST",
-        credentials: "include",  //include this to send session cookie
+        credentials: "include", 
       });
   
-      props.setUser(null);       // Clear frontend state
-      navigate("/");             // Redirect to home or login
+      props.setUser(null);      
+      navigate("/");             
     } catch (err) {
       console.error("Logout failed:", err);
     }
@@ -40,7 +40,7 @@ export default Header;
 
 const styles = {
     header: {
-      position: 'fixed',      // or 'absolute' if preferred
+      position: 'fixed',    
       top: 0,
       left: 0,
       width: '100vw',
@@ -51,7 +51,7 @@ const styles = {
       padding: '0 2rem',
       backgroundColor: '#004466',
       color: '#fff',
-      zIndex: 10,             // ensure it stays above the background
+      zIndex: 10,            
       boxSizing: 'border-box'
     },
     title: {

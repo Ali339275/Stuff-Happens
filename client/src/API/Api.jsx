@@ -43,7 +43,7 @@ export async function getCurrentUser() {
       credentials: 'include',
     });
   
-    if (response.status === 401) return null; // silently handle no user
+    if (response.status === 401) return null; 
     if (!response.ok) throw new Error('Unexpected server error');
   
     return await response.json();
@@ -108,7 +108,7 @@ export async function getResultForGame(userId, gameId) {
   if (!response.ok) throw new Error('Failed to get game result');
 
   const data = await response.json();
-  return data; // returns string "won" or "lost"
+  return data; 
 }
 
 
@@ -140,7 +140,7 @@ export async function getCardsForGame(userId, gameId){
     const response = await fetch(URI + `/user/${userId}/game/${gameId}/cards/sorted`, {
         method: 'GET',
         credentials: 'include',
-    }); //response will have sorted cards for a game and user
+    }); 
 
 
     if (!response.ok) throw new Error('Unexpected server error');
@@ -160,7 +160,7 @@ export async function getRandomCardForGame(userId, gameId) {
   
     if (!response.ok) throw new Error('Unexpected server error');
   
-    return await response.json(); // single card object
+    return await response.json(); 
 }
 
 export async function insertGameCard(userId, gameId, cardId, updates) {

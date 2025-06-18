@@ -115,8 +115,8 @@ function Dashboard(props) {
                           className="text-center h-100"
                           style={{ 
                             fontSize: '14px',   
-                            minHeight: '350px',       // increase height 
-                            minWidth: '200px',        // increase width
+                            minHeight: '350px',       
+                            minWidth: '200px',        
                             padding: '0.5rem'
                             }}
                         >

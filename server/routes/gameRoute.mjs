@@ -8,7 +8,7 @@ import db from '../create_database.mjs'
 const gameRouter = express.Router({ mergeParams: true });
 
 
-//  POST /api/user/:userId/game  create game for user
+
 gameRouter.post('/', async (req, res) => {
   const userId = req.params.userId;
   const {status, start_time, end_time, failures } = req.body;

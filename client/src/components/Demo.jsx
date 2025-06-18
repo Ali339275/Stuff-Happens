@@ -188,7 +188,7 @@ function DemoGame() {
                         <img
                           src={card.image_url}
                           alt={card.name}
-                          style={{ height: '600px', objectFit: 'contain' }} // Inline styles for height and object-fit
+                          style={{ height: '600px', objectFit: 'contain' }}
                           className="mx-auto mb-1"
                         />
                         <div style={{ fontSize: '28px', fontWeight: 'bold', color: 'beige' }}>
@@ -210,7 +210,7 @@ function DemoGame() {
                 <img
                   src={currentCard.image_url}
                   alt={currentCard.name}
-                  style={{ height: '600px', objectFit: 'contain' }} // Inline styles for height and object-fit
+                  style={{ height: '600px', objectFit: 'contain' }}
                   className="mx-auto mb-2"
                 />
                 <div></div>

@@ -127,13 +127,13 @@ function Summary(props) {
               return (
                 <Col key={i} xs={12} sm={6} md={4} lg={3}>
                   <Card
-                    border={style.border.replace('border-', '')}  // 'success' / 'danger' / 'secondary'
+                    border={style.border.replace('border-', '')}  
                     className="text-center h-100"
                     style={{
                       fontSize: '14px',
                       minHeight: '400px',
                       minWidth: '300px',
-                      backgroundColor: style.bg.includes('bg-') ? undefined : style.bg, // keep Bootstrap color class if using one
+                      backgroundColor: style.bg.includes('bg-') ? undefined : style.bg, 
                     }}
                   >
                     <Card.Img

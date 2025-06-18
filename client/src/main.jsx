@@ -10,7 +10,3 @@ createRoot(document.getElementById('root')).render(
     </BrowserRouter>
   </StrictMode>
 )
-
-// •	Enable development checks (StrictMode)
-// 	•	Enable clean URL routing (BrowserRouter)
-// 	•	Render your full app (App)

@@ -22,7 +22,8 @@ function Instructions() {
                         <tr>
                             <td>
                                 <p><strong>Objective:</strong><br />
-                                    Place incoming “horrible situation” cards in the correct position among your existing cards based on their hidden <em>bad luck index</em>. Win by collecting 6 cards. Lose after 3 incorrect placements.
+                                    Place incoming “horrible situation” cards in the correct position among your existing cards based on their hidden 
+                                    <em>bad luck index</em>. Win by collecting 6 cards. Lose after 3 incorrect placements.
                                 </p>
 
                                 <hr />
@@ -88,13 +89,13 @@ const styles = {
         width: '100%',
         height: '100%',
         objectFit: 'cover',
-        transform: 'scale(1.0)',      // 👈 zoom out the image
+        transform: 'scale(1.0)',      
         transformOrigin: 'center',
         zIndex: 0,
     },
     overlay: {
         position: 'absolute',
-        top: '75%',  // moved lower (was 60%)
+        top: '75%',  
         left: '50%',
         transform: 'translate(-50%, -50%)',
         zIndex: 1,
@@ -109,19 +110,19 @@ const styles = {
         left: '50%',
         transform: 'translate(-50%, -50%)',
         zIndex: 2,
-        maxWidth: '100vw',  // take full width
-        maxHeight: '90vh',  // almost full height
+        maxWidth: '100vw',  
+        maxHeight: '90vh',  
         overflowY: 'auto',
         padding: '4rem',
       },
       instructionsTable: {
         width: '100%',
-        backgroundColor: 'rgba(245, 245, 220, 0.9)', // semi-transparent beige
+        backgroundColor: 'rgba(245, 245, 220, 0.9)', 
         borderRadius: '15px',
         padding: '1.5rem',
         boxShadow: '0 4px 8px rgba(0, 0, 0, 0.15)',
-        fontSize: '1.6rem',       // increase base text size
-        lineHeight: '1.8',        // improve readability
+        fontSize: '1.6rem',       
+        lineHeight: '1.8',       
       },
     topButtons: {
         display: 'flex',
@@ -129,7 +130,7 @@ const styles = {
     },
     button: {
         position: 'relative',
-        fontSize: '1.5rem',       // 2x default size
+        fontSize: '1.5rem',     
         padding: '1rem 2rem',
         marginTop: '1.5rem'
     },
