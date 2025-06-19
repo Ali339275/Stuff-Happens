@@ -4,26 +4,26 @@
 
 ## React Client Application Routes
 
-Route /:
+**Route** `/`:
 	•	Component: Home
 	•	Purpose: Landing page of the application; provides the general introduction or entry point for users.
 
-Route /login:
+**Route** `/login`:
 	•	Component: Login
 	•	Purpose: Allows users to log in to their account.
 	•	Props:
 	•	handleLogin: function for submitting login credentials.
 	•	user: current user state (to potentially redirect if already logged in).
 
-Route /demo:
+**Route** `/demo`:
 	•	Component: Demo
 	•	Purpose: Allows anonymous users to play a single-round demonstration of the game without login.
 
-Route /instructions:
+**Route** `/instructions`:
 	•	Component: Instructions
 	•	Purpose: Displays game rules, explanation of game flow, and user distinctions (guest vs registered).
 
-Route /login/dashboard:
+**Route** `/login/dashboard`:
 	•	Component: Dashboard
 	•	Purpose: Shows user-specific game history and allows the user to start a new game.
 	•	Props:
@@ -31,7 +31,7 @@ Route /login/dashboard:
 	•	setUser: updates the user state.
 	•	setGameId: function to store the selected game ID for the session.
 
-Route /login/dashboard/game:
+**Route** `/login/dashboard/game`:
 	•	Component: Game
 	•	Purpose: Main game interface where the player plays the full game round-by-round.
 	•	Props:
@@ -39,7 +39,7 @@ Route /login/dashboard/game:
 	•	setUser: updates the user state.
 	•	gameId: current active game session ID.
 
-Route /login/dashboard/game/:gameId/summary:
+**Route** `/login/dashboard/game/:gameId/summary`:
 	•	Component: Summary
 	•	Purpose: End-of-game summary view showing won cards and outcome of the specific game.
 	•	Param: :gameId — ID of the completed game whose summary should be shown.
