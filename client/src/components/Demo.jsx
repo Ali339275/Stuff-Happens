@@ -21,6 +21,12 @@ function DemoGame() {
   const timeoutExecutedRef = useRef(false);
 
   useEffect(() => {
+    const num = parseInt(guess, 10);
+    const isValidGuess = !isNaN(num) && num >= 0 && num <= initialCards.length;
+    setCanSubmit(isValidGuess);
+  }, [guess, initialCards]);
+
+  useEffect(() => {
     // Simulate 3 random initial cards
     Promise.all([
       getRandomCardForGame('demo', 'demo'),
@@ -219,7 +225,10 @@ function DemoGame() {
                   min="0"
                   max={initialCards.length}
                   value={guess}
-                  onChange={(e) => setGuess(e.target.value)}
+                  onChange={(e) => {
+                    const value = e.target.value;
+                    setGuess(value);
+                  }}
                   style={{
                     width: '300px',
                     height: '50px',
