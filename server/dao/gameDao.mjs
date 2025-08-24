@@ -60,6 +60,14 @@ const GameDAO = {
         else resolve(row);
       });
     });
+    /* 
+    {
+      correct: 4,
+      failures: 2,
+      round: 8
+    }
+    it countes how many correct and failed cards in each round
+    */
   },
 
    getGameStatus(gameId, userId) {

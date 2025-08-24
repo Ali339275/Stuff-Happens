@@ -8,7 +8,7 @@ function Login(props) {
   const [error, setError] = useState('');
   const navigate = useNavigate();
 
-
+  //This is an arrow function assigned
   const handleSubmit = async (event) => {
     event.preventDefault();
     setError('');
@@ -49,7 +49,7 @@ function Login(props) {
                 value={credentials.username}
                 onChange={(e) => setCredentials({ ...credentials, username: e.target.value })}
                 required
-                />
+                /> 
             </Form.Group>
 
             <Form.Group controlId="password" className="mt-3">
@@ -75,6 +75,7 @@ function Login(props) {
         </Container>
   );
 }
+
 
 
 const styles = {

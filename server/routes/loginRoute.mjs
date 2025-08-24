@@ -2,10 +2,10 @@ import express from 'express';
 import passport from 'passport';
 
 
-const loginRouter = express.Router();
+const loginRouter = express.Router(); //It creates a new router instance from Express., only for handling routes and middleware.
 
 loginRouter.post('/', function(req, res, next) {
-    passport.authenticate('local', (err, user, info) => {
+    passport.authenticate('local', (err, user, info) => { //calls Passport’s local strategy
       if (err)
         return next(err);
       if (!user) {
@@ -27,6 +27,8 @@ loginRouter.post('/', function(req, res, next) {
 loginRouter.post('/logout', (req, res) => {
     req.logout(() => {
       res.end();
+      //	•	It removes the user from the session.
+	    //•	Effectively logs the user out by clearing the session cookie on the server side.
     });
 });
 

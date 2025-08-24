@@ -27,6 +27,12 @@ function Game({ user, gameId }) {
   const [timeLeft, setTimeLeft] = useState(30);
   const [timerActive, setTimerActive] = useState(false);
 
+
+  /* 
+   useRef() is a React Hook that:
+	•	Creates a mutable object (.current) that does NOT cause a re-render when changed.
+	•	The value persists across re-renders of the component.
+  */
   const intervalRef = useRef(null);
   const timeoutExecutedRef = useRef(false);
 
@@ -36,6 +42,7 @@ function Game({ user, gameId }) {
     const isValidGuess = !isNaN(num) && num >= 0 && num <= initialCards.length;
     setCanSubmit(isValidGuess);
   }, [guess, initialCards]);
+  
 
   useEffect(() => {
     async function initGame() {
@@ -69,7 +76,6 @@ function Game({ user, gameId }) {
         setCurrentCard(card);
         setResult(null);
         setGuess('');
-        setCanSubmit(true);
         setTimeLeft(30);
         setTimerActive(true);
       } catch (err) {
@@ -139,10 +145,10 @@ function Game({ user, gameId }) {
   };
 
   useEffect(() => {
-    if (!timerActive || !canSubmit || gameOver || !currentCard) return;
+    if (!timerActive  || gameOver || !currentCard) return;
     if (intervalRef.current) clearInterval(intervalRef.current);
 
-    timeoutExecutedRef.current = false;
+    timeoutExecutedRef.current = false; //Prevents multiple timers from stacking when the useEffect runs again.
     intervalRef.current = setInterval(() => {
       setTimeLeft(prev => {
         if (prev <= 1) {
@@ -172,7 +178,7 @@ function Game({ user, gameId }) {
       intervalRef.current = null;
       timeoutExecutedRef.current = false;
     };
-  }, [timerActive, canSubmit, currentCard, gameOver]);
+  }, [timerActive, currentCard, gameOver]);
 
   if (loading) return <div>Loading...</div>;
   if (error) return <div className="text-red-500">{error}</div>;

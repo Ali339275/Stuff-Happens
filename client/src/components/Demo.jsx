@@ -54,7 +54,7 @@ function DemoGame() {
     setResult(null);
     setTimeLeft(30);
     setTimerActive(true);
-    setCanSubmit(true);
+    // setCanSubmit(true);
   };
 
   const handleGuessSubmit = () => {
@@ -74,7 +74,7 @@ function DemoGame() {
   };
 
   useEffect(() => {
-    if (!timerActive || !canSubmit || gameOver || !currentCard) return;
+    if (!timerActive || gameOver || !currentCard) return;
 
     if (intervalRef.current) clearInterval(intervalRef.current);
     timeoutExecutedRef.current = false;
@@ -100,7 +100,7 @@ function DemoGame() {
       clearInterval(intervalRef.current);
       timeoutExecutedRef.current = false;
     };
-  }, [timerActive, canSubmit, currentCard, gameOver]);
+  }, [timerActive, currentCard, gameOver]);
 
   if (loading) return <div className="text-center mt-10">Loading demo...</div>;
 
